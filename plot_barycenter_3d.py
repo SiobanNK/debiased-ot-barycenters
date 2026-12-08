@@ -47,24 +47,24 @@ plotter.add_mesh(beta, color="r")
 plotter.show(screenshot="fig/3d/tore")
 
 
-# cpos = [(3.3, 3.3, 3.3), (0.0, 0.005, 0.0), (0.0, 0.0, 1.0)]
-# meshes = []
-# for key in ["ibp", "deb"]:
-#     meshes.append([])
-#     bars = data[key]["bars"]
-#     for ii, hist in enumerate(bars):
-#         print("->> creating mesh {} ... ".format(ii + 1))
-#         support = torch.where(hist > threshold)
-#         weights = hist[support].numpy()
-#         cloud = torch.stack((X[support], Y[support], Z[support])).t()
-#         mesh = pv.PolyData(cloud.numpy())
-#         mesh.point_data["weights"] = 1 - weights
-#         meshes[-1].append(mesh)
-#         plotter = pv.Plotter(off_screen=True, point_smoothing=True)
-#         plotter.set_background("w")
-#         plotter.camera_position = cpos
-#         plotter.add_mesh(mesh, scalars="weights", opacity="weights",
-#                          use_transparency=True, cmap="hot_r",
-#                          style="surface", show_scalar_bar=False)
-#         plotter.show(screenshot="fig/3d/%s-%d.png" % (key, ii))
-#         plotter.close()
+cpos = [(3.3, 3.3, 3.3), (0.0, 0.005, 0.0), (0.0, 0.0, 1.0)]
+meshes = []
+for key in ["ibp", "deb"]:
+    meshes.append([])
+    bars = data[key]["bars"]
+    for ii, hist in enumerate(bars):
+        print("->> creating mesh {} ... ".format(ii + 1))
+        support = torch.where(hist > threshold)
+        weights = hist[support].numpy()
+        cloud = torch.stack((X[support], Y[support], Z[support])).t()
+        mesh = pv.PolyData(cloud.numpy())
+        mesh.point_data["weights"] = 1 - weights
+        meshes[-1].append(mesh)
+        plotter = pv.Plotter(off_screen=True, point_smoothing=True)
+        plotter.set_background("w")
+        plotter.camera_position = cpos
+        plotter.add_mesh(mesh, scalars="weights", opacity="weights",
+                         use_transparency=True, cmap="hot_r",
+                         style="surface", show_scalar_bar=False)
+        plotter.show(screenshot="fig/3d/%s-%d.png" % (key, ii))
+        plotter.close()
