@@ -3,7 +3,7 @@ import warnings
 import numpy as np
 import torch
 
-from otbar import Distribution, GridBarycenter
+from otbar.otbar import Distribution, GridBarycenter
 
 
 def create_distribution_2d(images):

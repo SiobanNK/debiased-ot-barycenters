@@ -16,7 +16,7 @@ beta = pv.PolyData(beta)
 # rotate the tore
 beta.rotate_y(90)
 
-alpha = examples.download_bunny()
+alpha = examples.download_bunny() # download_bunny()
 # rotate the bunny
 alpha.rotate_x(100)
 alpha.rotate_z(140)
@@ -58,7 +58,7 @@ for key in ["ibp", "deb"]:
         weights = hist[support].numpy()
         cloud = torch.stack((X[support], Y[support], Z[support])).t()
         mesh = pv.PolyData(cloud.numpy())
-        mesh.add_field_array(1 - weights, "weights")
+        mesh.field_data["weights"] = 1 - weights
         meshes[-1].append(mesh)
         plotter = pv.Plotter(off_screen=True, point_smoothing=True)
         plotter.set_background("w")

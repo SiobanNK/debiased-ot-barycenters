@@ -1,0 +1,12 @@
+README.md
+setup.py
+otbar/__init__.py
+otbar/barycenter.py
+otbar/distribution.py
+otbar/gridbarycenter.py
+otbar/sinkhorn.py
+otbar/utils.py
+otbar.egg-info/PKG-INFO
+otbar.egg-info/SOURCES.txt
+otbar.egg-info/dependency_links.txt
+otbar.egg-info/top_level.txt

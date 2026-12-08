@@ -34,7 +34,7 @@ def make_ellipse(width=100, mean=None, semimaj=0.3,
     mean = np.asarray(mean)
     # Generate data for ellipse structure
     n_samples = 1e6
-    theta = np.linspace(0, 2 * np.pi, n_samples)
+    theta = np.linspace(0.0, 2 * np.pi, int(n_samples))
     r = 1 / np.sqrt((np.cos(theta)) ** 2 + (np.sin(theta)) ** 2)
     x = r * np.cos(theta)
     y = r * np.sin(theta)
