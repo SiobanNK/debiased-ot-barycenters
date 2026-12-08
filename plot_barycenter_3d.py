@@ -58,7 +58,7 @@ for key in ["ibp", "deb"]:
         weights = hist[support].numpy()
         cloud = torch.stack((X[support], Y[support], Z[support])).t()
         mesh = pv.PolyData(cloud.numpy())
-        mesh.field_data["weights"] = 1 - weights
+        mesh.point_data["weights"] = 1 - weights
         meshes[-1].append(mesh)
         plotter = pv.Plotter(off_screen=True, point_smoothing=True)
         plotter.set_background("w")
